@@ -235,7 +235,62 @@ that, if we have C = E(K2,E(K1,P)), then X = E(K1,P) = D(K2,C)
 
 ### Triple DES (3DES)
 
-Text is coming soon
+![Triple DES](/images/3des.png)
+
+With three keys:
+
+**Encryption**: C = E(K3,D(K2,E(K1,P)))
+**Decryption**: P = D(K1,E(K2,D(K3,C)))
+
+## Advanced Encryption Standard (AES)
+
+AES (Rijndael block cipher, originally) is one of the most popular algorithms used in symmetric key cryptography.
+
+&rarr; Its structure is quite complex.
+
+### General Structure
+
+![AES General Structure](/images/aes-general-structure.png)
+
+- Plaintext block size: 128 bits.
+- Block depicted as 4x4 matrix of bytes.
+- Block copied to State array, which is modified at each stage of encryption or decryption.
+- Key length: 128, 192, or 256 bits(AES-128, AES-192, AES-256 [recommended])
+- The key is expanded into an array of words, each one being 4 bytes (44 words for the 128-bit key).
+
+- The cipher consists of N rounds.
+  - 10 rounds for 16-byte key
+  - 12 rounds for 24-byte key
+  - 14 rounds for 32-byte key
+- First N-1 rounds: 4 transformations
+  - SubBytes
+  - ShiftRows
+  - MixColumns
+  - AddRoundKey
+- Initial transformation: AddRoundKey
+- N-th round: 3 transformations
+
+### Detailed structure
+
+![AES Detailed Structure](/images/aes-detailed-structure.png)
+
+Unlike Feistel ciphers, AES processes the entire data block as a single
+matrix during each round.
+
+- **SubBytes**: ses an S-box to perform a byte-by-byte substitution of the block.
+- **ShiftRows**: a simple permutation.
+- **MixColumns**: substitution that makes use of arithmetic over GF(28).
+- **AddRoundKey**: bitwise XOR of current block with a portion of the expanded key.
+
+&rarr; Encryption and decription have the same simple structure, but the
+_decryption algorithm is not identical to the encryption algorithm_. **Only AddRoundKey makes use of the key.**
+
+- It is a form of Vernam cipher. The other stages provide:
+  - confusion
+  - diffusion
+  - nonlinearity
+- All four stages are easily reversible.
+- At each horizontal point in the figure, **State** is the same for both encryption and decryption.
 
 <!-- Glossary -->
 
