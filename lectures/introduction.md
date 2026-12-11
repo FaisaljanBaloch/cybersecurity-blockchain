@@ -64,7 +64,7 @@ Preserving authorized restrictions on information access and disclosure, includi
 
 **Ensuring timely and reliable access to and use of information.** A loss of availability is the disruption of access to or use of information or an information system.
 
-![alt text](/images/availability.png)
+![alt text](/images/introduction/availability.png)
 
 Availability assures that systems work promptly and service is not denied to authorized users.
 
@@ -72,7 +72,7 @@ Availability assures that systems work promptly and service is not denied to aut
 
 **The property of being genuine and being able to be verified and trusted;** confidence in the validity of a transmission, a message, or message originator.
 
-![alt text](/images/authenticity.png)
+![alt text](/images/introduction/authenticity.png)
 
 This means verifying that **users are who they say they are** and that **each input came from a trusted source.**
 
@@ -108,7 +108,7 @@ Systems must keep records of their activities to permit later forensic analysis 
 
 ## OSI model vs TCP/IP model
 
-![alt text](/images/network-architecture.png)
+![alt text](/images/introduction/network-architecture.png)
 
 ### OSI Architecture
 
@@ -272,7 +272,7 @@ appropriate protocol layer:
 
 ### Relationship between security services and mechanisms
 
-![alt text](/images/security-mechanisms-services.png)
+![alt text](/images/introduction/security-mechanisms-services.png)
 
 ## Fundamental security design principles
 
@@ -335,11 +335,11 @@ represents a set of potential techniques for exploiting security vulnerabilities
 
 **For example:**
 
-![alt text](/images/attack-tree.png)
+![alt text](/images/introduction/attack-tree.png)
 
 ## A model for network security
 
-![alt text](/images/network-security-model.png)
+![alt text](/images/introduction/network-security-model.png)
 
 &rarr; Four basic tasks in designing network security services:
 
