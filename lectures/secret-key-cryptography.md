@@ -374,11 +374,95 @@ All operations are performed in GF(2^8) with the irreducible polynomial p(x):
 
 `m(x) = x8 + x4 + x3 + x + 1`
 
+#### Inverse of a non-zero element
+
+> A-1(x) can be calculated by means of the Extended Euclid Algorithm.
+
+`A^-1(x) s.t. A^-1(x).A(x) mod P(x) = 1`
+
 ### SubBytes
 
 ![SubBytes in AES](/images/secret-key-cryptography/subbytes-aes.png)
 
 The **forward substitute byte transformation** (SubBytes) is a simple table lookup. Each byte of `State` is mapped into a new byte.
+
+- An S-BOX for the input (of N bits) can produce an out of M bits. (not necessary to be of equal size). However, AES uses 8-bits input to 8-bits output (8 x 8).
+- S-BOX can be with key and key-less, where modern are mostly key-less. (similarly in AES).
+
+#### Construction of the S-box
+
+![S-box in subbytes transformation](/images/secret-key-cryptography/subbytes-sbox.png)
+
+- Computed by means of the extended Euclidean algorithm. Has good nonlinearity properties, making the S-box resistant to known cryptanalytic attacks.
+
+- Attention! Each element in the product vector is the bitwise XOR of products of elements of one row and one column. Also, the final addition is a bitwise XOR.
+
+> Example: input={95} —> output={2A}
+
+### InvSubBytes
+
+The **inverse substitute byte transformation** (InvSubBytes) is a table lookup that makes use of the inverse S-box (IS-box).
+
+> Example: input={2A} —> output={95}
+
+**Important considerations**
+
+- IS-box[S-box(a)] = a
+- S-box(a) ≠ IS-box(a)
+
+### ShiftRows
+
+![ShiftRows transformation](/images/secret-key-cryptography/shiftrows.png)
+
+The **forward shift row transformation** (ShiftRows) performs different circular shifts (on left direction) on the second, third and fourth row of **State**.
+
+#### Rules of shifting rows
+
+1. Row 1 remained same
+2. 1 byte left-shift
+3. 2 byte left-shift
+4. 3 byte left-shift
+
+### InvShiftRows
+
+The inverse shift row transformation (InvShiftRows) performs the circular shifts in the opposite direction (on right) for each of the last three rows.
+
+Since,
+
+- the plaintext is copied to State in order to fill it column by column
+- AddRoundKey operates on State column by column
+
+> It follows that the shift row transformation is quite substantial, as it ensures that the 4 bytes of one column are spread out to four different columns.
+
+### MixColumns
+
+The **forward mix column transformation** (MixColumns) operates on each column individually. The transformation is defined by the following matrix multiplication **State**:
+
+![MixColumsn on AES](/images/secret-key-cryptography/mixcolumns-aes.png)
+
+`Result = Predefined matrix * Resultant State Array (by ShiftRows)`
+
+- Each byte of a column is mapped into a new value that is a function of all four bytes in that column.
+- Additions and multiplications are performed in GF(2^8).
+
+### InvMixColumns
+
+The **inverse mix column transformation** (InvMixColumns) is defined by the following matrix multiplication.
+
+- Again, additions and multiplications are performed in GF(28).
+- The coefficients of the MixColumns matrix are based on a linear code with maximal distance between code words, which ensures a good mixing among the bytes of each column.
+
+### AddRoundKey
+
+![AddRoundKey transformation](/images/secret-key-cryptography/addroundkey-aes.png)
+
+In the **forward add round key transformation** (AddRoundKey), the 128 bits of State are bitwise XORed with the 128 bits of the round key.
+
+- The **inverse add round key transformation** is identical to the forward one, because the XOR operation is its own inverse.
+
+### AES Key Expansion
+
+In AES-128, the key expansion algorithm takes as input the 128-bit (16-byte) key and produces a linear array of 44 words:
 
 <!-- Glossary -->
 

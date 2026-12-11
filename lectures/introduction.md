@@ -357,5 +357,4 @@ represents a set of potential techniques for exploiting security vulnerabilities
 
 [eavesdropper]: # "someone who secretly listens to a private conversation without the speakers' knowledge or consent. Also referred as man-in-the-middle."
 
-
 **[&larr; Goto Home](../README.md)**

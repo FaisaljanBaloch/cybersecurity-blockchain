@@ -4,6 +4,12 @@ It contains the topics studied during the Cybersecurity and Blockchain course at
 
 **Notes** made by Faisal Jan.
 
+## Exam Pattern
+
+- **6 open-ended questions**, each of **5 points**, from the course topics.
+
+> **AES** in Secret Key Cryptography (Learn the steps, memorize the diagram, and what each step means. Also, why AES (because Fast and Secure)).
+
 ## Table of contents
 
 1. [Introduction](/lectures/introduction.md)
