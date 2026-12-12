@@ -14,3 +14,4 @@ It contains the topics studied during the Cybersecurity and Blockchain course at
 
 1. [Introduction](/lectures/introduction.md)
 2. [Secret Key Cryptography](/lectures/secret-key-cryptography.md)
+3. [Hash Functions & MAC](/lectures/hash-functions-and-mac.md)
