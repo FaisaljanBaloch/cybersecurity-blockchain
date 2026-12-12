@@ -370,7 +370,7 @@ C(x) = A(x).B(x) mod P(x)
 
 > **AES** operates on 8-bit bytes.
 
-All operations are performed in GF(2^8) with the irreducible polynomial p(x):
+All operations are performed in GF(2<sup>8</sup>) with the irreducible polynomial p(x):
 
 `m(x) = x8 + x4 + x3 + x + 1`
 
@@ -378,7 +378,7 @@ All operations are performed in GF(2^8) with the irreducible polynomial p(x):
 
 > A-1(x) can be calculated by means of the Extended Euclid Algorithm.
 
-`A^-1(x) s.t. A^-1(x).A(x) mod P(x) = 1`
+`A<sup>-1</sup>(x) s.t. A<sup>-1</sup>(x).A(x) mod P(x) = 1`
 
 ### SubBytes
 
@@ -443,13 +443,13 @@ The **forward mix column transformation** (MixColumns) operates on each column i
 `Result = Predefined matrix * Resultant State Array (by ShiftRows)`
 
 - Each byte of a column is mapped into a new value that is a function of all four bytes in that column.
-- Additions and multiplications are performed in GF(2^8).
+- Additions and multiplications are performed in GF(2<sup>8</sup>).
 
 ### InvMixColumns
 
 The **inverse mix column transformation** (InvMixColumns) is defined by the following matrix multiplication.
 
-- Again, additions and multiplications are performed in GF(28).
+- Again, additions and multiplications are performed in GF(2<sup>8</sup>).
 - The coefficients of the MixColumns matrix are based on a linear code with maximal distance between code words, which ensures a good mixing among the bytes of each column.
 
 ### AddRoundKey
@@ -463,6 +463,150 @@ In the **forward add round key transformation** (AddRoundKey), the 128 bits of S
 ### AES Key Expansion
 
 In AES-128, the key expansion algorithm takes as input the 128-bit (16-byte) key and produces a linear array of 44 words:
+
+![AES Key Expansion algorithm](/images/secret-key-cryptography/key-expansion.png)
+
+&rarr; A `Word` is a 4-bytes or 64-bits structure.
+
+![aes-gfunction](/images/secret-key-cryptography/aes-gfunction.png)
+
+1. **RotWord**: performs a one-byte circular left shift on a word.
+2. **SubWord**: performs a byte substitution on each byte of its input word, using the S-box.
+3. The result of steps 1 and 2 is XORed with a round constant, **Rcon**[j].
+
+The round constant (RC) is different for each round:
+Rcon[j] = (RC[j],0,0,0) with RC[1] = 1, RC[j] = 2RC[j-1], where the multiplication is defined in GF(28).
+
+### AES Security
+
+- **128-bit key** &rarr; 2<sup>128</sup> = 3.4 x 10<sup>38</sup> possible keys
+- **192-bit key** &rarr; 2<sup>192</sup> = 3.4 x 10<sup>57</sup> possible keys
+- **256-bit key** &rarr; 2<sup>256</sup> = 3.4 x 10<sup>77</sup> possible keys
+
+> It would take 149 trillion years to crack a 128-bit AES key by brute force at the same speed if you could crack 2<sup>56</sup> keys per second of DES.
+
+## Encrypting large messages
+
+Usually we have an arbitrary amount of data to encrypt (longer than the block size b).
+In 2011, NIST has published five modes:
+
+1. Electronic Code Book (ECB)
+2. Cipher Block Chaining (CBC)
+3. Output Feedback (OFB)
+4. Cipher Feedback (CFB)
+5. Counter Mode (CM)
+
+&rarr; If the encryption mode **requires** that the _length_ of the whole _message_ has to be a multiple of the _block size_, a **padding** operation has to be performed first.
+
+**Bit padding (e.g., ISO/IEC 7816-4)**: symbol 1 is added, and then as many 0 as required are added.
+
+**ANSI X.923**: the last byte defines the number of padding bytes; the remaining bytes are filled with zeros. Example:
+
+[b1 b2 b3 00 00 00 00 05] (3 data bytes, then 5 bytes pad+count)
+
+**RFC 5652**: the value of each added byte is the number of bytes that are added. Example: [b1 b2 b3 05 05 05 05 05]
+
+### Electronic Code Book (ECB)
+
+![Electronic code book](/images/secret-key-cryptography/ecb.png)
+
+The message is broken into n blocks of size b with padding for the last one.
+
+Each block is independently encrypted with the secret key K.
+
+#### Advantages
+
+- ECB is very simple and does not introduce extra operation (except for padding)
+
+#### Limitations
+
+- repetitions in message may show in ciphertext if aligned with message block
+- by comparing two ciphertexts it is possible to discover similarities in the plaintexts
+- (partially) knowing the plaintext, is possible to rearrange the ciphertext blocks in order to obtain a new (known) plaintext
+
+Therefore, ECB is rarely used. Its main use is for sending a few blocks of data (e.g., a secret key).
+
+### Cipher Block Chaining (CBC)
+
+![cipher block chaining](/images/secret-key-cryptography/cbc.png)
+
+If the same block repeats in the plain text, it will not cause repeats of ciphertext.
+
+> IV = Initialization Vector (b-bit pseudorandom number), also known as nonce.
+
+#### Advantages
+
+- decryption is simple because XOR is reversible
+- each ciphertext block depends on all previous message blocks
+- Has the same performance of ECB, except for the cost of generating and transmitting the IV using ECB (and the cost of one XOR)
+
+#### Limitations
+
+- using a constant value as IV may lead to some problems (if the value is known, attackers may supply chosen plaintext)
+
+### Output Feedback (OFB)
+
+![output feedback](/images/secret-key-cryptography/ofb.png)
+
+As with CBC, the ciphertext of any plaintext unit is a function of the preceding plaintext.
+
+#### Advantages
+
+- the long pseudorandom sequence deriving from the nonce can be generated in advance
+
+#### Limitations
+
+- we must never reuse the same pseudorandom sequence (it is like a one-time pad!)
+- sender and receiver must remain in sync, and some recovery method is needed to ensure this occurs
+
+### Cipher Feedback (CFB)
+
+![cipher feedback](/images/secret-key-cryptography/cfb.png)
+
+In this case, rather than blocks of b bits, the plaintext is divided into segments of s bits.
+
+#### Advantages & Limitations
+
+- like OFB, but the long pseudorandom sequence deriving from IV cannot be generated in advance (+)
+- Like OFB (-)
+
+### Counter Mode (CM)
+
+In AES-GCM, there are two modes: Glois and Counter mode.
+
+![counter mode](/images/secret-key-cryptography/cm.png)
+
+Typically, the counter is initialized to some value and then incremented by 1 for each subsequent block (modulo 2b).
+
+#### Advantages
+
+- the forward cipher functions can be applied to the counters prior to the availability of the plaintext or ciphertext data
+- the cipher functions can be performed in parallel
+- the plaintext block that corresponds to any particular ciphertext block can be recovered independently from the other plaintext blocks if the corresponding counter block can be determined
+
+#### Limitations
+
+- we must never reuse the same counter sequence across messages
+- sender and receiver must remain in sync, and some recovery method is needed to ensure this occurs
+
+## Main security uses of secret key cryptography
+
+### Confidentiality
+
+- Transmitting over an insecure channel: the two parties agree on a shared secret key and use secret key cryptography to send messages.
+- Secure storage on insecure media: the user uses a secret key to store and retrieve data on an (insecure) media
+
+### Authentication
+
+- Strong authentication through a challenge-response mechanism
+
+![authentication in symmetric encryption](/images/secret-key-cryptography/auth-symmencrypto.png)
+
+## Disadvantages of secret key cryptography
+
+- Requires a secure method for key exchange
+- In case of pre-shared permanent keys, the total number of secret keys for N users is:
+  > N(N-1)/2, too many keys to handle
 
 <!-- Glossary -->
 
