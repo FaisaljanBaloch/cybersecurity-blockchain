@@ -17,3 +17,4 @@ It contains the topics studied during the Cybersecurity and Blockchain course at
 3. [Hash Functions & MAC](/lectures/hash-functions-and-mac.md)
 4. [Public Key Cryptography](/lectures/public-key-cryptography.md)
 5. [Digital Signatures](/lectures/digital-signatures.md)
+6. [Key Distribution](/lectures/key-distribution.md)
