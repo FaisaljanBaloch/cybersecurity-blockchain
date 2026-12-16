@@ -18,3 +18,7 @@ It contains the topics studied during the Cybersecurity and Blockchain course at
 4. [Public Key Cryptography](/lectures/public-key-cryptography.md)
 5. [Digital Signatures](/lectures/digital-signatures.md)
 6. [Key Distribution](/lectures/key-distribution.md)
+7. [User Authentication](/lectures/user-authentication.md)
+8. [Transport-Layer Security](/lectures/tls.md)
+9. [Post Quantum Cryptography](/lectures/post-quantum-cryptography.md)
+10. [Blockchain](/lectures/blockchain.md)
